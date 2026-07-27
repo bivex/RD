@@ -192,16 +192,16 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-    PIN[Сырой PIN / Пароль пользователя] --> Scrypt[Функция KDF scrypt (Memory-Hard)]
-    Scrypt --> Gatekeeper[Gatekeeper в Trusty OS (HMAC Check)]
-    Scrypt --> Weaver[Titan M2 Weaver API (Protected Slot)]
+    PIN["Сырой PIN / Пароль пользователя"] --> Scrypt["Функция KDF scrypt (Memory-Hard)"]
+    Scrypt --> Gatekeeper["Gatekeeper в Trusty OS (HMAC Check)"]
+    Scrypt --> Weaver["Titan M2 Weaver API (Protected Slot)"]
     
-    Gatekeeper -- "Auth Token" --> Combine[Формирование applicationId]
+    Gatekeeper -- "Auth Token" --> Combine["Формирование applicationId"]
     Weaver -- "16-byte Weaver Secret" --> Combine
     
-    Combine --> DecryptSP[Двойная расшифровка Synthetic Password (AES-GCM)]
-    DecryptSP --> ICE[Inline Crypto Engine (Hardware Register)]
-    ICE -- "AES-256-XTS" --> UFS[Расшифровка UFS Накопителя]
+    Combine --> DecryptSP["Двойная расшифровка Synthetic Password (AES-GCM)"]
+    DecryptSP --> ICE["Inline Crypto Engine (Hardware Register)"]
+    ICE -- "AES-256-XTS" --> UFS["Расшифровка UFS Накопителя"]
 ```
 
 > [!IMPORTANT]
