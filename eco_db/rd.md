@@ -272,12 +272,16 @@ LIMIT 50;
 ## 10. Экономический эффект: Снижение нагрузки на VPS и облачную инфраструктуру
 
 ```mermaid
-barChart
-    title Сравнение стоимости размещения в месяц (€)
-    xTitle Инфраструктура
-    yTitle Ежемесячные затраты (€)
-    "AWS RDS r6g (High IOPS + Egress)" : 1500
-    "Hetzner Dedicated Server (Bare-Metal)" : 80
+flowchart LR
+    subgraph AWS ["AWS RDS r6g (High IOPS + Egress)"]
+        A["€1,500 / месяц"]
+        style A fill:#f8d7da,stroke:#dc3545,stroke-width:2px
+    end
+    subgraph Hetzner ["Hetzner Dedicated Server (Bare-Metal)"]
+        H["€80 / месяц (Экономия 94.67%)"]
+        style H fill:#d4edda,stroke:#28a745,stroke-width:2px
+    end
+    AWS -- "Миграция инфраструктуры" --> Hetzner
 ```
 
 > [!IMPORTANT]
